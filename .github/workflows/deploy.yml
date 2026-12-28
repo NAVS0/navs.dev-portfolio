@@ -4,12 +4,12 @@ on:
     workflow_dispatch:
     push:
         branches:
-            -main
+            - main
 
 
 jobs:
     build-deploy:
-        runs-on: macos-15
+        runs-on: ubuntu-latest
         
         steps:
             # Checkout the repository
