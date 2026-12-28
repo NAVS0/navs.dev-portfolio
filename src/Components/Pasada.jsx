@@ -1,6 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { projects } from '../data/projects'
 import { play } from './sounds'
+import Results from './Results'
 
 // What passengers call each stop: “Manong, sa plaza po!”
 const call = { farm: 'farm', lab: 'lab', campus: 'campus', plaza: 'plaza', terminal: 'terminal', store: 'sari-sari store' }
@@ -65,7 +66,6 @@ export default function Pasada({ ref, getTown, onAgain, onQuit, sound, onSound }
   const time = useRef(null)
   const bar = useRef(null)
   const me = useRef(null)
-  const again = useRef(null)
   const soundOn = useRef(sound)
   const popId = useRef(0)
 
@@ -103,10 +103,6 @@ export default function Pasada({ ref, getTown, onAgain, onQuit, sound, onSound }
       }
     },
   }), [])
-
-  useEffect(() => {
-    if (game.phase === 'over') again.current?.focus({ preventScroll: true })
-  }, [game.phase])
 
   const boost = (on) => () => getTown()?.setBoost(on)
 
@@ -154,15 +150,7 @@ export default function Pasada({ ref, getTown, onAgain, onQuit, sound, onSound }
       <button type="button" className="boost-pad" onPointerDown={boost(true)} onPointerUp={boost(false)} onPointerCancel={boost(false)} onPointerLeave={boost(false)}>Boost</button>
 
       {game.phase === 'over' && (
-        <div className="results" role="dialog" aria-labelledby="results-title">
-          <h2 id="results-title">{record ? 'New record!' : 'Shift over'}</h2>
-          <p className="results-money">₱{game.pesos}</p>
-          <p>{game.trips} {game.trips === 1 ? 'passenger' : 'passengers'} home safe. Your best shift is ₱{best}.</p>
-          <div className="dialog-actions">
-            <button ref={again} type="button" className="key-button is-main" onClick={onAgain}>Drive again</button>
-            <button type="button" className="key-button" onClick={onQuit}>Back to town</button>
-          </div>
-        </div>
+        <Results pesos={game.pesos} trips={game.trips} best={best} record={record} onAgain={onAgain} onQuit={onQuit} />
       )}
     </div>
   )

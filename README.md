@@ -21,4 +21,13 @@ Edit `src/data/projects.js`. The text, colours and images there are used on the 
 
 The rules (time, fares, tips, coins, boost) are in `playGame` in `src/world/createTown.js`. The game's screen is `src/Components/Pasada.jsx`, and its sounds are in `sounds.js`.
 
+## Pasada's ranking
+
+Scores stay on each player's device until Supabase is connected:
+
+1. In Supabase, open **SQL Editor**, paste `supabase/pasada_scores.sql` and run it once.
+2. Copy the project URL and the **publishable** key into `src/data/ranking.js`. Never use a secret or service_role key there.
+
+To remove a score, delete its row in Supabase under **Table Editor > pasada_scores**.
+
 Pushing to `main` builds and publishes the site.

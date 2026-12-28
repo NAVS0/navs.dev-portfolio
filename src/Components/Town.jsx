@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { projects } from '../data/projects'
 import DialogBox from './DialogBox'
 import Pasada from './Pasada'
+import { RankingPanel } from './Ranking'
 import { unlockSound } from './sounds'
 import poster from '../assets/town.webp'
 
@@ -37,6 +38,7 @@ export default function Town({ ref }) {
   const [heading, setHeading] = useState(null)
   const [playing, setPlaying] = useState(false)
   const [sound, setSound] = useState(true)
+  const [ranking, setRanking] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -110,7 +112,7 @@ export default function Town({ ref }) {
     }
     const down = (e) => {
       if (e.code === 'Escape' && modeRef.current === 'drive') return town.current?.showMap()
-      if (e.code === 'Space' && inGame.current && e.target.tagName !== 'BUTTON') {
+      if (e.code === 'Space' && inGame.current && !/BUTTON|INPUT/.test(e.target.tagName)) {
         e.preventDefault()
         return town.current?.setBoost(true)
       }
@@ -118,6 +120,7 @@ export default function Town({ ref }) {
         window.location.hash = `project-${nearRef.current}`
         return
       }
+      if (e.target.closest?.('dialog')) return
       if (!KEYS[e.code] || e.ctrlKey || e.metaKey || e.altKey) return
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return
       const box = hero.current.getBoundingClientRect()
@@ -162,6 +165,7 @@ export default function Town({ ref }) {
 
   const startGame = () => {
     unlockSound()
+    setRanking(false)
     setHeading(null)
     hero.current.focus({ preventScroll: true })
     // Draw the game's screen first, so it hears the first event.
@@ -205,7 +209,12 @@ export default function Town({ ref }) {
       <div className="town-intro" inert={driving}>
         <h1>Rogel Navarro</h1>
         <p>I build websites, apps and games in Tigaon, Camarines Sur. This is my town, and every sign in it is a project of mine.</p>
-        {status === 'ready' && <button type="button" className="key-button is-main play-button" onClick={startGame}>Play Pasada</button>}
+        {status === 'ready' && (
+          <div className="intro-actions">
+            <button type="button" className="key-button is-main play-button" onClick={startGame}>Play Pasada</button>
+            <button type="button" className="key-button" onClick={() => setRanking(true)}>Ranking</button>
+          </div>
+        )}
       </div>
 
       {playing ? (
@@ -255,6 +264,8 @@ export default function Town({ ref }) {
           </div>
         </>
       )}
+
+      {ranking && <RankingPanel onClose={() => setRanking(false)} onPlay={startGame} />}
     </section>
   )
 }
