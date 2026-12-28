@@ -1,12 +1,24 @@
-# React + Vite
+# Navs portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Rogel Navarro's portfolio: a small 3D Tigaon that visitors explore by tricycle, with a normal page of projects below it. Built with React, Vite and three.js.
 
-Currently, two official plugins are available:
+```
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Change a project
 
-## Expanding the ESLint configuration
+Edit `src/data/projects.js`. The text, colours and images there are used on the page, on the buttons and on the signs in the 3D town. Put new images in `src/assets/work` (WebP, about 1280 px wide).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Add a new stop to the town
+
+1. Add the project to `src/data/projects.js` with a new `id`.
+2. In `src/world/createTown.js`, add the same `id` to `STOPS` with a position on the road (`t`) and a place for its sign.
+3. Draw its building in a `build...` function, next to the others.
+
+## Pasada, the game
+
+The rules (time, fares, tips, coins, boost) are in `playGame` in `src/world/createTown.js`. The game's screen is `src/Components/Pasada.jsx`, and its sounds are in `sounds.js`.
+
+Pushing to `main` builds and publishes the site.

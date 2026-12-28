@@ -1,65 +1,39 @@
-import React, { useState } from "react";
-import './Contact.css';
-import theme_pattern from '../assets/theme_pattern.svg';
-import mail_icon from '../assets/mail_icon.svg';
-import location_icon from '../assets/location_icon.svg';
-import call_icon from '../assets/call_icon.svg';
-import { useForm, ValidationError } from '@formspree/react';
+import { useForm, ValidationError } from '@formspree/react'
 
-const Contact = () => {
-  const [result, setResult] = useState(""); // ✅ Fix: define state
+export default function Contact() {
+  const [state, handleSubmit] = useForm('xwpnebad')
 
-  const [state, handleSubmit] = useForm("xwpnebad");
-  if (state.succeeded) {
-      return <p>Thanks for joining!</p>;
-  }
-  
   return (
-    <div id="contact" className="contact">
-      <div className="contact-title">
-        <h1>Work With Me</h1>
+    <section id="contact" className="contact">
+      <div className="contact-text">
+        <h2>Tell me what you want to build</h2>
+        <p>A website, an app, a game or a logo. Send a few lines about it and I’ll reply by email.</p>
+        <address>
+          <a href="mailto:rogelnavarro74@gmail.com">rogelnavarro74@gmail.com</a>
+          <a href="tel:+639984518951">0998 451 8951</a>
+          <span>Tigaon, Camarines Sur, Philippines</span>
+        </address>
       </div>
 
-      <div className="contact-section">
-        {/* Left Section */}
-        <div className="contact-left">
-          <h1>Let’s Connect</h1>
-          <p>
-          Looking to collaborate or have a question in mind? Drop me a message—I’d be happy to connect and discuss how we can work together.
-          </p>
-          <div className="contact-details">
-            <div className="contact-detail">
-              <img src={mail_icon} alt="mail" />{" "}
-              <p>rogelnavarro74@gmail.com</p>
-            </div>
-            <div className="contact-detail">
-              <img src={call_icon} alt="call" /> <p>09984518951</p>
-            </div>
-            <div className="contact-detail">
-              <img src={location_icon} alt="location" />{" "}
-              <p>Tigaon, Camarines Sur, Philippines</p>
-            </div>
-          </div>
-        </div>
+      {state.succeeded ? (
+        <p className="contact-sent" role="status">Message sent. Salamat! I’ll reply to the email address you gave.</p>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="name">Your name</label>
+          <input id="name" name="name" type="text" autoComplete="name" required />
 
-        {/* Right Section */}
-        <form onSubmit={handleSubmit} className="contact-right">
-          <label>Your Name</label>
-          <input type="text" placeholder="Enter Your Name" name="name" required />
+          <label htmlFor="email">Your email</label>
+          <input id="email" name="email" type="email" autoComplete="email" required />
+          <ValidationError field="email" prefix="Email" errors={state.errors} className="form-error" />
 
-          <label>Your Email</label>
-          <input type="email" placeholder="Enter your email" name="email" required />
+          <label htmlFor="message">Your message</label>
+          <textarea id="message" name="message" rows="6" required />
+          <ValidationError field="message" prefix="Message" errors={state.errors} className="form-error" />
 
-          <label>Write your message</label>
-          <textarea name="message" rows="8" placeholder="Enter your message" required></textarea>
-
-          <button className="contact-submit" type="submit">Submit now</button>
-          {/* ✅ Show result message */}
-          {result && <p className="form-result">{result}</p>}
+          <button type="submit" disabled={state.submitting}>{state.submitting ? 'Sending' : 'Send message'}</button>
+          <ValidationError errors={state.errors} className="form-error" />
         </form>
-      </div>
-    </div>
-  );
-};
-
-export default Contact;
+      )}
+    </section>
+  )
+}

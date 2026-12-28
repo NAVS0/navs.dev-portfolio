@@ -1,46 +1,29 @@
-import React from "react";
-import './About.css'
-import theme_pattern from "../assets/theme_pattern.svg";
-import navs_profile from "../assets/navs_profile.svg";
+import rogel from '../assets/rogel.webp'
 
-const About = () => {
-    return (
-        <div id='about' className="about">  
-            <div className="about-title">
-                <h1>About Me</h1>
-            </div>
-            <div className="about-sections">
-                <div className="about-left">
-                    <img src={navs_profile} alt="" />
-                </div>
-                <div className="about-right">
-                    <div className="about-para">
-                        <p>I’m a Web Developer passionate about creating clean, modern, and user-friendly digital experiences. I specialize in developing responsive websites and web applications that not only look great but also perform seamlessly across devices.</p>
-                        <p>With experience as a Frontend Developer, Web Designer, and Freelance Creator, I’ve worked on projects ranging from business websites to custom digital solutions. These opportunities have strengthened my skills in both design and development, allowing me to deliver products that balance creativity, functionality, and performance.</p>
-                    </div>
-                    <div className="about-skills">
-                    <div className="about-skill"><p>HTML & CSS</p><hr className="skill-bar html" /></div>
-                    <div className="about-skill"><p>JavaScript</p><hr className="skill-bar js" /></div>
-                    <div className="about-skill"><p>React</p><hr className="skill-bar react" /></div>
-                    <div className="about-skill"><p>Node.js</p><hr className="skill-bar node" /></div>
-                    <div className="about-skill"><p>C#</p><hr className="skill-bar csharp" /></div>
-                    </div>
+const skills = [
+  ['Websites and apps', 'React, JavaScript, HTML and CSS, Node.js'],
+  ['Data', 'PostgreSQL, Supabase, MySQL'],
+  ['Games', 'Unity, C#'],
+  ['Design', 'UI design, logos, print and merchandise'],
+]
 
-                </div>
+export default function About() {
+  return (
+    <section id="about" className="about">
+      <img src={rogel} alt="Rogel Navarro in a black suit, smiling in a school corridor" loading="lazy" />
+      <div>
+        <h2>The one driving</h2>
+        <p>I’m Rogel T. Navarro Jr., a web developer from Tigaon. I’m taking my master’s in information technology at Partido State University, and I build for clients alongside it.</p>
+        <p>Most of what I make starts close to home: a disease checker for local crops, booking for a university laboratory, a website for my town. I like work where I can meet the people who will use it.</p>
+        <dl>
+          {skills.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
             </div>
-            <div className="about-achievements">
-                <div className="about-achievement">
-                    <h1>1+</h1>
-                    <p>YEARS OF EXPERIENCE</p>
-                </div>
-                <hr />
-                <div className="about-achievement">
-                    <h1>5+</h1>
-                    <p>PROJECT COMPLETED</p>
-                </div>
-            </div>
-        </div>
-    )
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
 }
-
-export default About;

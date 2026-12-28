@@ -1,27 +1,23 @@
-import React from "react";
-import Navbar from "./Components/Navbar";
-import Hero from "./Components/Hero";
-import About from "./Components/About";
-import Services from "./Components/Services";
-import MyWork from "./Components/MyWork";
-import Contact from "./Components/Contact";
-import Footer from "./Components/Footer";
-import './index.css';
+import { useRef } from 'react'
+import Navbar from './Components/Navbar'
+import Town from './Components/Town'
+import Work from './Components/Work'
+import About from './Components/About'
+import Contact from './Components/Contact'
+import Footer from './Components/Footer'
 
-
-
-const App = () => {
+export default function App() {
+  const town = useRef(null)
   return (
-    <div>
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <Services />
-      <MyWork />
-      <Contact />
+      <main>
+        <Town ref={town} />
+        <Work onVisit={(id) => town.current.visit(id)} />
+        <About />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   )
 }
-
-export default App;
